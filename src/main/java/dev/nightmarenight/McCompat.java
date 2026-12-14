@@ -5,6 +5,7 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.permissions.Permissions;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 
@@ -48,7 +49,9 @@ public final class McCompat {
     }
 
     // ---- permissions ----
-    public static boolean isAdmin(CommandSourceStack src) { return src.hasPermission(2); }
+    public static boolean isAdmin(CommandSourceStack src) {
+        return src.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER);
+    }
 
     // ---- dimensions (enum, so we never touch Identifier/ResourceLocation) ----
     public static String dimName(ServerLevel l) {

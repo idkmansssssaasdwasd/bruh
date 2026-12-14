@@ -27,3 +27,14 @@ Review date: 2026-12-14
 - The separate Paper plugin port is not included. A Fabric mod does not load on a Paper server.
 
 Do not install this as a production server mod until a real Gradle build and in-game test pass.
+
+
+## Follow-up: first GitHub Actions compiler errors
+
+The first CI run reported these Minecraft 1.21.11 API mismatches, now corrected in this revision:
+
+- Updated the Zombie import to `net.minecraft.world.entity.monster.zombie.Zombie` (the class moved into the `zombie` subpackage).
+- Replaced `CustomData.contains(String)` with `CustomData.copyTag().contains(String)` for the item marker checks.
+- Replaced the removed `CommandSourceStack.hasPermission(int)` call with `src.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER)`.
+
+These corrections address the five diagnostics in that CI log (the Zombie import/use errors account for two; the custom-data checks account for two; the permission check accounts for one). This revision has not yet been rebuilt by GitHub Actions, so a clean compile is not claimed.

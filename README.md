@@ -5,9 +5,7 @@ everyone is teleported into untouched spruce/taiga forest, the moon is forced fu
 "NIGHTMARES LEFT" counter ticks down until dawn. Inspired by the reference video's wheel-and-counter structure;
 all creatures, mechanics, art and sounds here are original takes on public folklore.
 
-> **Status: prototype, uncompiled.** The code was written and syntax-checked but never run against Minecraft
-> (the authoring environment can't reach Fabric's Maven). Expect a few mapping/signature fixes on first build -
-> see *Known risk points*. Everything version-sensitive is isolated in `McCompat.java`.
+> **Status: prototype; build fixes in progress.** The first GitHub Actions compile identified several Minecraft 1.21.11 mapping/API mismatches, which have been corrected in this revision. This revision still needs a fresh CI build and an in-game test before it can be considered working. Everything version-sensitive is isolated in `McCompat.java`.
 
 ## Gameplay
 1. `/nightmare start` (admin) or a random chance at dusk opens a vote:
@@ -84,12 +82,12 @@ Dev server: `./gradlew runServer`.
 * `SERVER_STOPPING` ends the event cleanly.
 
 ## Known risk points (check first if the build fails)
-`McCompat` isolates: `ServerLevel.getDayTime()`, gamerule names (`advance_time` vs `doDaylightCycle`), `CommandSourceStack.hasPermission`,
+`McCompat` isolates: `ServerLevel.getDayTime()`, gamerule names (`advance_time` vs `doDaylightCycle`), the 1.21.11 permission set check (`CommandSourceStack.permissions()`),
 `Entity.teleportTo(...)`. Elsewhere: `ClickEvent.RunCommand`/`HoverEvent.ShowText` records, `LivingEntity.hurtServer`,
 `EntityType.spawn(level,pos,EntitySpawnReason)`, `Mob.setDropChance`, and the Fabric API callback signatures. The resource pack is separately targeted at Minecraft 1.21.11 (format 75.0).
 
 ## Limitations (honest list)
-* **Not compiled or playtested** - see above. Test with `docs/TEST_PLAN.md`.
+* **This revision has not yet been recompiled or playtested** - the source fixes are based on the compiler errors and the 1.21.11 API mappings. Run GitHub Actions again and test with `docs/TEST_PLAN.md`.
 * Custom monsters are **vanilla mobs** (Zombie/Husk/Vex) with names, stats, a mask item and abilities - not new entity types with
   animated 3D models. That keeps clients mod-free, but true custom mobs need a client mod or a Display-entity/Polymer approach (next phase).
 * Masks are static block-style models; head placement (`display.head` in the model JSONs) will likely need a tweak in Blockbench.

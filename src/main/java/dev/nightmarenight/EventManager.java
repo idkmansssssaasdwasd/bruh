@@ -30,7 +30,7 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.monster.Zombie;
+import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
@@ -420,11 +420,11 @@ public final class EventManager {
     }
     static boolean isEventItem(ItemStack s) {
         CustomData cd = s.get(DataComponents.CUSTOM_DATA);
-        return cd != null && cd.contains("nn_item");
+        return cd != null && cd.copyTag().contains("nn_item");
     }
     static boolean isAbilityItem(ItemStack s) {
         CustomData cd = s.get(DataComponents.CUSTOM_DATA);
-        return cd != null && cd.contains("nn_ability");
+        return cd != null && cd.copyTag().contains("nn_ability");
     }
     private void stripItems(ServerPlayer p) {
         var inv = p.getInventory();
