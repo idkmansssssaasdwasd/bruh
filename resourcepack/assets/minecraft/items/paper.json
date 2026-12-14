@@ -1,0 +1,83 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:custom_model_data",
+    "index": 0,
+    "cases": [
+      {
+        "when": "mask_sasquatch",
+        "model": {
+          "type": "minecraft:model",
+          "model": "nightmare_night:item/mask_sasquatch"
+        }
+      },
+      {
+        "when": "mask_mothman",
+        "model": {
+          "type": "minecraft:model",
+          "model": "nightmare_night:item/mask_mothman"
+        }
+      },
+      {
+        "when": "mask_el_silbon",
+        "model": {
+          "type": "minecraft:model",
+          "model": "nightmare_night:item/mask_el_silbon"
+        }
+      },
+      {
+        "when": "mask_krampus",
+        "model": {
+          "type": "minecraft:model",
+          "model": "nightmare_night:item/mask_krampus"
+        }
+      },
+      {
+        "when": "mask_kitsune",
+        "model": {
+          "type": "minecraft:model",
+          "model": "nightmare_night:item/mask_kitsune"
+        }
+      },
+      {
+        "when": "mask_wendigo",
+        "model": {
+          "type": "minecraft:model",
+          "model": "nightmare_night:item/mask_wendigo"
+        }
+      },
+      {
+        "when": "mask_banshee",
+        "model": {
+          "type": "minecraft:model",
+          "model": "nightmare_night:item/mask_banshee"
+        }
+      },
+      {
+        "when": "mask_kuchisake_onna",
+        "model": {
+          "type": "minecraft:model",
+          "model": "nightmare_night:item/mask_kuchisake_onna"
+        }
+      },
+      {
+        "when": "mask_doppelganger",
+        "model": {
+          "type": "minecraft:model",
+          "model": "nightmare_night:item/mask_doppelganger"
+        }
+      },
+      {
+        "when": "mask_hollow_warden",
+        "model": {
+          "type": "minecraft:model",
+          "model": "nightmare_night:item/mask_hollow_warden"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "minecraft:item/paper"
+    }
+  }
+}
